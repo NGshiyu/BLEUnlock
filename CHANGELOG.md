@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Feat:** Added an unlock-trigger log that records the time, trigger condition, and device for each lock-screen unlock. The log is scrollable from the menu bar, persists across restarts, and can be kept for 6 hours, 12 hours, 1 day, 7 days, or 15 days.
 - **Fix:** `Wake on Proximity` no longer requires RSSI unlocking to be enabled. When unlocking is disabled, the lock RSSI remains the proximity threshold, so users who rely on the macOS Apple Watch unlock can still have BLEUnlock wake the display.
 
 ## 1.14.6
