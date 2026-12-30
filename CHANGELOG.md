@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Feat:** Added a **Permissions** item above About BLEUnlock. Opening the menu shows whether Accessibility is granted. Choosing the item checks again and, when permission is missing, requests authorization. The item follows the app language and does not depend on Trigger Apple Watch Unlock.
 - **Fix:** `Wake on Proximity` no longer requires RSSI unlocking to be enabled. When unlocking is disabled, the lock RSSI remains the proximity threshold, so users who rely on the macOS Apple Watch unlock can still have BLEUnlock wake the display.
 
 ## 1.14.6

@@ -43,3 +43,12 @@
 "wake_without_unlocking" = "Våkne uten å låse opp";
 "trigger_watch_unlock" = "Trigger Apple Watch Unlock";
 "pair_for_mac_hint" = "Pair to stabilize random address tracking →";
+"permissions" = "Tillatelser";
+"permissions_granted" = "Tillatelser (Gitt)";
+"permissions_missing" = "Tillatelser (Ikke gitt)";
+"permissions_granted_title" = "Tilgjengelighetstillatelse er gitt";
+"permissions_granted_info" = "BLEUnlock har allerede tillatelse til å styre denne Mac-en.";
+"permissions_title" = "Tillat BLEUnlock å styre denne Mac-en";
+"permissions_open_settings" = "Åpne Systeminnstillinger";
+"permissions_info_27" = "BLEUnlock trenger tillatelse for å låse opp denne Mac-en og sende Apple Watch-opplåsingsforespørselen. På macOS 27.0 til 27.2 må du tillate BLEUnlock under Systeminnstillinger > Personvern og sikkerhet > Enhetskontroll og datatilgang. Forespørselen kan bruke det navnet i stedet for Tilgjengelighet.";
+"permissions_info_27_3" = "BLEUnlock trenger tillatelse for å låse opp denne Mac-en og sende Apple Watch-opplåsingsforespørselen. macOS viser ikke lenger den gamle Tilgjengelighet-dialogen. Åpne Systeminnstillinger > Personvern og sikkerhet > Overstyr system- og appbeskyttelse, klikk +, legg til BLEUnlock fra Nylig forespurt, og velg Overstyr systembeskyttelse. Listen Tilgjengelighet er bare for hjelpeapper og har ingen legg til-knapp.";

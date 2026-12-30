@@ -53,3 +53,12 @@
 "wake_without_unlocking" = "アンロックせずに画面復帰";
 "trigger_watch_unlock" = "Apple Watch でのアンロックを促す";
 "pair_for_mac_hint" = "ペアリングでランダムアドレスを安定追跡 →";
+"permissions" = "権限";
+"permissions_granted" = "権限（許可済み）";
+"permissions_missing" = "権限（未許可）";
+"permissions_granted_title" = "アクセシビリティ権限は許可されています";
+"permissions_granted_info" = "BLEUnlock はこの Mac を制御する権限をすでに持っています。";
+"permissions_title" = "BLEUnlock にこの Mac の制御を許可";
+"permissions_open_settings" = "システム設定を開く";
+"permissions_info_27" = "BLEUnlock がこの Mac をアンロックし、Apple Watch のアンロック案内を送るには権限が必要です。macOS 27.0 から 27.2 では、「システム設定 › プライバシーとセキュリティ › デバイスコントロールとデータアクセス」で BLEUnlock を許可してください。確認ダイアログも「アクセシビリティ」ではなくこの名前になることがあります。";
+"permissions_info_27_3" = "BLEUnlock がこの Mac をアンロックし、Apple Watch のアンロック案内を送るには権限が必要です。以前のアクセシビリティ確認ダイアログは表示されません。「システム設定 › プライバシーとセキュリティ › システムとアプリの保護のオーバーライド」を開き、+ から「最近リクエストした項目」の BLEUnlock を追加し、システム保護のオーバーライドを選んでください。「アクセシビリティ」の一覧は支援アプリ専用で、追加ボタンもありません。";
