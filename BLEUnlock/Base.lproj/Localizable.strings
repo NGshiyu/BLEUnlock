@@ -126,3 +126,10 @@
 "trigger_log_watch_sent" = "Sent";
 "trigger_log_watch_retry" = "Retry";
 "trigger_log_watch_exhausted" = "Attempts exhausted while still locked";
+"permissions" = "Permissions";
+"permissions_granted" = "Permissions (Granted)";
+"permissions_missing" = "Permissions (Not Granted)";
+"permissions_granted_title" = "Accessibility permission is granted";
+"permissions_granted_info" = "BLEUnlock already has permission to control this Mac.";
+"permissions_info_27" = "BLEUnlock needs permission to unlock this Mac and send the Apple Watch unlock prompt. On macOS 27.0 through 27.2, allow BLEUnlock in System Settings > Privacy & Security > Device Control and Data Access. The request may use that name instead of Accessibility.";
+"permissions_info_27_3" = "BLEUnlock needs permission to unlock this Mac and send the Apple Watch unlock prompt. macOS no longer shows the old Accessibility dialog. Open System Settings > Privacy & Security > System & App Protection Override, click +, add BLEUnlock from Recently Requested, then choose Override System Protections. The Accessibility list is only for assistive apps and has no add button.";

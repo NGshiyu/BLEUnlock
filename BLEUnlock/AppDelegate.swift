@@ -176,6 +176,7 @@ struct DeviceMenuItemView {
     var wakeOnProximityMenuItem: NSMenuItem?
     var wakeWithoutUnlockingMenuItem: NSMenuItem?
     var triggerWatchUnlockMenuItem: NSMenuItem?
+    var permissionsMenuItem: NSMenuItem?
     /// Serial queue for ServiceManagement XPC calls to avoid concurrent smd requests.
     let smdQueue = DispatchQueue(label: "com.github.Skyearn.BLEUnlock.smd")
     let prefs = UserDefaults.standard
@@ -246,6 +247,7 @@ struct DeviceMenuItemView {
     var proximityWakeDevice: UUID?
     var proximityWakeRSSI: Int?
     var pendingWatchUnlockAccessibilityPrompt = false
+    var pendingPermissionsMenuAction = false
     let lockLogVerificationDelay = 1.0
     let proximityWakeCheckDelay = 2.0
     let lockSideEffectWindow = 3.0
@@ -254,6 +256,7 @@ struct DeviceMenuItemView {
         if menu == mainMenu {
             mainMenuIsOpen = true
             updateMonitorStatusItems()
+            refreshPermissionsMenuItem()
             wakeOnProximityMenuItem?.state = prefs.bool(forKey: "wakeOnProximity") ? .on : .off
         } else if menu == wakeSettingsMenu {
             wakeWithoutUnlockingMenuItem?.state = prefs.bool(forKey: "wakeWithoutUnlocking") ? .on : .off
@@ -363,6 +366,10 @@ struct DeviceMenuItemView {
                 self.presentPendingWatchUnlockAccessibilityPrompt()
                 if self.pendingWatchUnlockAccessibilityPrompt {
                     self.scheduleWatchUnlockAccessibilityPromptFallback(after: 0.25, remainingAttempts: 10)
+                }
+                self.presentPendingPermissionsMenuAction()
+                if self.pendingPermissionsMenuAction {
+                    self.schedulePermissionsMenuActionFallback(after: 0.25, remainingAttempts: 10)
                 }
             }
         } else if menu == deviceMenu {
@@ -2609,6 +2616,76 @@ struct DeviceMenuItemView {
         }
     }
 
+    func refreshPermissionsMenuItem() {
+        let granted = isAccessibilityTrustedForWatchUnlock()
+        permissionsMenuItem?.title = granted ? t("permissions_granted") : t("permissions_missing")
+    }
+
+    @objc func checkPermissions(_ menuItem: NSMenuItem) {
+        pendingPermissionsMenuAction = true
+        // menuDidClose can run before this action, so also act shortly after the click.
+        schedulePermissionsMenuActionFallback(after: 0.25, remainingAttempts: 10)
+    }
+
+    func schedulePermissionsMenuActionFallback(after delay: TimeInterval, remainingAttempts: Int) {
+        DispatchQueue.main.asyncAfter(deadline: .now() + delay) { [weak self] in
+            guard let self else { return }
+            if self.mainMenuIsOpen, self.pendingPermissionsMenuAction, remainingAttempts > 0 {
+                self.schedulePermissionsMenuActionFallback(after: 0.2, remainingAttempts: remainingAttempts - 1)
+                return
+            }
+            self.presentPendingPermissionsMenuAction(allowWhileMenuOpen: remainingAttempts == 0)
+        }
+    }
+
+    func presentPendingPermissionsMenuAction(allowWhileMenuOpen: Bool = false) {
+        guard pendingPermissionsMenuAction else { return }
+        // Keep the request pending while the status menu is still tracking.
+        guard allowWhileMenuOpen || !mainMenuIsOpen else { return }
+        pendingPermissionsMenuAction = false
+        refreshPermissionsMenuItem()
+        if isAccessibilityTrustedForWatchUnlock() {
+            showAccessibilityGrantedAlert()
+            return
+        }
+        promptAccessibilityFromPermissionsMenu()
+    }
+
+    func promptAccessibilityFromPermissionsMenu() {
+        NSApp.activate(ignoringOtherApps: true)
+        let key = kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String
+        _ = AXIsProcessTrustedWithOptions([key: true] as CFDictionary)
+        refreshPermissionsMenuItem()
+        if ProcessInfo.processInfo.operatingSystemVersion.majorVersion >= 27 {
+            showPermissionsAccessibilityGuidance()
+        }
+    }
+
+    func showAccessibilityGrantedAlert() {
+        NSApp.activate(ignoringOtherApps: true)
+        let alert = NSAlert()
+        alert.messageText = t("permissions_granted_title")
+        alert.informativeText = t("permissions_granted_info")
+        alert.addButton(withTitle: t("ok"))
+        alert.runModal()
+    }
+
+    func showPermissionsAccessibilityGuidance() {
+        let version = ProcessInfo.processInfo.operatingSystemVersion
+        let messageKey = (version.majorVersion > 27 || version.minorVersion >= 3)
+            ? "permissions_info_27_3"
+            : "permissions_info_27"
+        let alert = NSAlert()
+        alert.messageText = t("watch_unlock_permission_title")
+        alert.informativeText = t(messageKey)
+        alert.addButton(withTitle: t("watch_unlock_permission_open_settings"))
+        alert.addButton(withTitle: t("cancel"))
+        if alert.runModal() == .alertFirstButtonReturn {
+            openWatchUnlockPermissionSettings()
+        }
+        refreshPermissionsMenuItem()
+    }
+
     @objc func toggleAutomaticUpdateChecks(_ menuItem: NSMenuItem) {
         let enabled = !automaticUpdateChecksEnabled()
         prefs.set(enabled, forKey: autoCheckUpdatesKey)
@@ -3411,6 +3488,8 @@ struct DeviceMenuItemView {
         refreshUpdateMenuItems()
 
         mainMenu.addItem(NSMenuItem.separator())
+        permissionsMenuItem = mainMenu.addItem(withTitle: t("permissions"), action: #selector(checkPermissions), keyEquivalent: "")
+        refreshPermissionsMenuItem()
         mainMenu.addItem(withTitle: t("about"), action: #selector(showAboutBox), keyEquivalent: "")
         mainMenu.addItem(NSMenuItem.separator())
         mainMenu.addItem(withTitle: t("quit"), action: #selector(NSApplication.terminate(_:)), keyEquivalent: "")

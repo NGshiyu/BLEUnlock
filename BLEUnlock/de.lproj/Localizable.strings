@@ -96,3 +96,10 @@
 "trigger_log_watch_sent" = "Gesendet";
 "trigger_log_watch_retry" = "Wiederholung";
 "trigger_log_watch_exhausted" = "Versuche aufgebraucht, Bildschirm weiterhin gesperrt";
+"permissions" = "Berechtigungen";
+"permissions_granted" = "Berechtigungen (Erteilt)";
+"permissions_missing" = "Berechtigungen (Nicht erteilt)";
+"permissions_granted_title" = "Bedienungshilfen-Berechtigung ist erteilt";
+"permissions_granted_info" = "BLEUnlock hat bereits die Berechtigung, diesen Mac zu steuern.";
+"permissions_info_27" = "BLEUnlock braucht eine Berechtigung, um diesen Mac zu entsperren und den Apple-Watch-Hinweis zu senden. Unter macOS 27.0 bis 27.2 erlauben Sie BLEUnlock unter Systemeinstellungen > Datenschutz & Sicherheit > Gerätesteuerung und Datenzugriff. Die Anfrage kann diesen Namen statt Bedienungshilfen verwenden.";
+"permissions_info_27_3" = "BLEUnlock braucht eine Berechtigung, um diesen Mac zu entsperren und den Apple-Watch-Hinweis zu senden. macOS zeigt den alten Dialog für Bedienungshilfen nicht mehr. Öffnen Sie Systemeinstellungen > Datenschutz & Sicherheit > System- und App-Schutz außer Kraft setzen, klicken Sie auf +, fügen Sie BLEUnlock aus Zuletzt angefragt hinzu und wählen Sie Systemschutz außer Kraft setzen. Die Liste Bedienungshilfen ist nur für Hilfsapps und hat keine Hinzufügen-Taste.";
