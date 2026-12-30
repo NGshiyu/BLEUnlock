@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Feat:** Added a **Permissions** item above About BLEUnlock. Opening the menu shows whether Accessibility is granted. Choosing the item checks again and, when permission is missing, requests authorization. The item follows the app language and does not depend on Trigger Apple Watch Unlock.
 - **Fix:** Checking **Trigger Apple Watch Unlock** now asks for Accessibility with the system prompt when that permission is missing. If Accessibility is already granted, checking the item does nothing extra.
 - **Fix:** On macOS 27, enabling or revisiting **Trigger Apple Watch Unlock** requests control permission after the menu closes. macOS 27.3 no longer shows the old Accessibility dialog, so BLEUnlock then explains System & App Protection Override. Opening Wake Settings while the item is already checked requests again if permission is still missing.
 - **Feat:** Expanded the rolling trigger log. The menu is now **Trigger Log** and sits directly above Check for Updates. Entries record lock, unlock, wake, sleep, screensaver, Bluetooth, monitoring, and related outcomes with time, reason, device, RSSI when available, success or failure, and the lock/unlock settings in effect. Retention remains 6 hours, 12 hours, 1 day, 7 days, or 15 days, and log text follows the app language.

@@ -96,3 +96,10 @@
 "trigger_log_watch_sent" = "Gönderildi";
 "trigger_log_watch_retry" = "Yeniden dene";
 "trigger_log_watch_exhausted" = "Denemeler bitti ve ekran hâlâ kilitli";
+"permissions" = "İzinler";
+"permissions_granted" = "İzinler (Verildi)";
+"permissions_missing" = "İzinler (Verilmedi)";
+"permissions_granted_title" = "Erişilebilirlik izni verildi";
+"permissions_granted_info" = "BLEUnlock bu Mac’i denetleme iznine zaten sahip.";
+"permissions_info_27" = "BLEUnlock’un bu Mac’in kilidini açması ve Apple Watch kilit açma istemini göndermesi için izin gerekir. macOS 27.0 ile 27.2 arasında Sistem Ayarları > Gizlilik ve Güvenlik > Aygıt Denetimi ve Veri Erişimi bölümünden BLEUnlock’a izin verin. İstek, Erişilebilirlik yerine bu adı kullanabilir.";
+"permissions_info_27_3" = "BLEUnlock’un bu Mac’in kilidini açması ve Apple Watch kilit açma istemini göndermesi için izin gerekir. macOS artık eski Erişilebilirlik iletişim kutusunu göstermiyor. Sistem Ayarları > Gizlilik ve Güvenlik > Sistem ve Uygulama Korumasını Geçersiz Kıl’ı açın, + düğmesine tıklayın, Son İstenenler’den BLEUnlock’u ekleyin ve Sistem Korumalarını Geçersiz Kıl’ı seçin. Erişilebilirlik listesi yalnızca yardımcı uygulamalar içindir ve ekleme düğmesi yoktur.";

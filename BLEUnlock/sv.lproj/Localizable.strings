@@ -96,3 +96,10 @@
 "trigger_log_watch_sent" = "Skickad";
 "trigger_log_watch_retry" = "Försök igen";
 "trigger_log_watch_exhausted" = "Försöken är slut medan skärmen fortfarande är låst";
+"permissions" = "Behörigheter";
+"permissions_granted" = "Behörigheter (Beviljad)";
+"permissions_missing" = "Behörigheter (Inte beviljad)";
+"permissions_granted_title" = "Behörighet för Hjälpmedel är beviljad";
+"permissions_granted_info" = "BLEUnlock har redan behörighet att styra den här Mac-datorn.";
+"permissions_info_27" = "BLEUnlock behöver behörighet för att låsa upp den här Mac-datorn och skicka Apple Watch-upplåsningsprompten. På macOS 27.0 till 27.2 tillåter du BLEUnlock under Systeminställningar > Integritet och säkerhet > Enhetskontroll och dataåtkomst. Begäran kan använda det namnet i stället för Hjälpmedel.";
+"permissions_info_27_3" = "BLEUnlock behöver behörighet för att låsa upp den här Mac-datorn och skicka Apple Watch-upplåsningsprompten. macOS visar inte längre den gamla Hjälpmedel-dialogrutan. Öppna Systeminställningar > Integritet och säkerhet > Åsidosätt system- och appskydd, klicka på +, lägg till BLEUnlock från Nyligen begärda och välj Åsidosätt systemskydd. Listan Hjälpmedel är bara för hjälpmedelsappar och har ingen lägg till-knapp.";

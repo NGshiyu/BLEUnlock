@@ -126,3 +126,10 @@
 "trigger_log_watch_sent" = "已发送";
 "trigger_log_watch_retry" = "重试";
 "trigger_log_watch_exhausted" = "尝试次数用尽且屏幕仍锁定";
+"permissions" = "权限";
+"permissions_granted" = "权限（已授权）";
+"permissions_missing" = "权限（未授权）";
+"permissions_granted_title" = "辅助功能权限已授予";
+"permissions_granted_info" = "BLEUnlock 已获得控制这台 Mac 的权限。";
+"permissions_info_27" = "BLEUnlock 需要权限才能解锁这台 Mac，并发送 Apple Watch 解锁提示。在 macOS 27.0 至 27.2 中，请到“系统设置 › 隐私与安全性 › 设备控制与数据访问”允许 BLEUnlock。系统提示可能使用这个名称，而不是“辅助功能”。";
+"permissions_info_27_3" = "BLEUnlock 需要权限才能解锁这台 Mac，并发送 Apple Watch 解锁提示。系统不再显示旧的辅助功能对话框。请打开“系统设置 › 隐私与安全性 › 系统与 App 保护覆盖”，点 +，从“最近请求”中添加 BLEUnlock，然后选择覆盖系统保护。“辅助功能”列表只给辅助类 App 使用，也没有添加按钮。";
